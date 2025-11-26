@@ -43,6 +43,11 @@ RUN mkdir -p /usr/lib/jvm && \
     update-alternatives --install /usr/bin/java java /usr/lib/jvm/jdk1.7.0_80/bin/java 1 && \
     update-alternatives --install /usr/bin/javac javac /usr/lib/jvm/jdk1.7.0_80/bin/javac 1
 
+RUN cd /tmp && \
+    wget https://archive.apache.org/dist/maven/maven-3/3.6.3/binaries/apache-maven-3.6.3-bin.tar.gz && \
+    tar -xzf apache-maven-3.6.3-bin.tar.gz -C /opt && \
+    mv /opt/apache-maven-3.6.3 /opt/maven
+
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -55,7 +60,10 @@ COPY --from=docker-cli /usr/local/bin/docker-compose /usr/local/bin/docker-compo
 ENV NODE_VERSION=22.15.0 \
     NVM_DIR=/root/.nvm \
     NVM_VERSION=0.40.3 \
-    NVM_SHA256=2d8359a64a3cb07c02389ad88ceecd43f2fa469c06104f92f98df5b6f315275f
+    NVM_SHA256=2d8359a64a3cb07c02389ad88ceecd43f2fa469c06104f92f98df5b6f315275f \
+    M2_HOME=/opt/maven \
+    MAVEN_HOME=/opt/maven \
+    PATH=$M2_HOME/bin:$PATH
 
 RUN curl https://raw.githubusercontent.com/nvm-sh/nvm/v$NVM_VERSION/install.sh -o install_nvm.sh \
     && echo "${NVM_SHA256} install_nvm.sh" | sha256sum -c - \
