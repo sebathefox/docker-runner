@@ -57,7 +57,7 @@ COPY --from=docker-cli /usr/local/libexec/docker/cli-plugins/docker-buildx /usr/
 COPY --from=docker-cli /usr/local/bin/docker-compose /usr/local/bin/docker-compose
 
 # Install nvm with node and npm
-ENV NODE_VERSION=22.15.0 \
+ENV NODE_VERSION=24.11.0 \
     NVM_DIR=/root/.nvm \
     NVM_VERSION=0.40.3 \
     NVM_SHA256=2d8359a64a3cb07c02389ad88ceecd43f2fa469c06104f92f98df5b6f315275f \
